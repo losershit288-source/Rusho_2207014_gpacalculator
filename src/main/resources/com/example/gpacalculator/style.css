@@ -1,0 +1,32 @@
+.purple-button {
+    -fx-background-color: purple;
+}
+
+.yellow-button {
+    -fx-background-color: yellow;
+}
+
+.border-yellow {
+    -fx-border-color: yellow;
+    -fx-border-width: 10;
+}
+
+.pink-button {
+    -fx-background-color: Pink;
+}
+
+.black-background {
+    -fx-background-color: black;
+}
+
+.green-button {
+    -fx-background-color: green;
+}
+
+.red-button {
+    -fx-background-color: red;
+}
+
+.black-button {
+    -fx-background-color: black;
+}

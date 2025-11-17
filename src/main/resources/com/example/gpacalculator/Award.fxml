@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gpacalculator.GpaController">
+
+    <children>
+
+        <!-- Result Label -->
+        <Label fx:id="resultLabel" alignment="CENTER" layoutX="293.0" layoutY="14.0" textFill="#a18686">
+            <font>
+                <Font name="Comic Sans MS" size="21.0" />
+            </font>
+        </Label>
+
+        <!-- Buttons -->
+        <Button fx:id="calculateBtn" layoutX="320.0" layoutY="153.0" mnemonicParsing="false" onAction="#displayResults" styleClass="purple-button" text="Here Is Your Result" textFill="#c4ea0b">
+            <font>
+                <Font size="13.0" />
+            </font>
+        </Button>
+
+        <Button fx:id="clearButton" layoutX="370.0" layoutY="434.0" mnemonicParsing="false" onAction="#returnHomePage" styleClass="yellow-button" text="Clear or Return" textFill="#131212" />
+
+        <!-- Result ListViews -->
+        <ListView fx:id="resultCourseName" layoutX="220.0" layoutY="118.0" prefHeight="280.0" prefWidth="100.0" visible="false" />
+        <ListView fx:id="resultCourseCode" layoutX="120.0" layoutY="118.0" prefHeight="280.0" prefWidth="100.0" visible="false" />
+        <ListView fx:id="resultCourseCredit" layoutX="614.0" layoutY="118.0" prefHeight="280.0" prefWidth="100.0" visible="false" />
+        <ListView fx:id="resultTeacher1" layoutX="418.0" layoutY="118.0" prefHeight="280.0" prefWidth="100.0" visible="false" />
+        <ListView fx:id="resultTeacher2" layoutX="514.0" layoutY="118.0" prefHeight="280.0" prefWidth="100.0" visible="false" />
+        <ListView fx:id="resultGrade" layoutX="320.0" layoutY="118.0" prefHeight="280.0" prefWidth="100.0" visible="false" />
+
+        <!-- Labels -->
+        <Label fx:id="nameLbl" layoutX="234.0" layoutY="95.0" text="Courses Name" visible="false" />
+        <Label fx:id="codeLbl" layoutX="142.0" layoutY="95.0" text="Courses Code" visible="false" />
+        <Label fx:id="creditLbl" layoutX="628.0" layoutY="95.0" text="Course Credit" visible="false" />
+        <Label fx:id="teacher1Lbl" layoutX="421.0" layoutY="95.0" text="1st Teacher" visible="false" />
+        <Label fx:id="teacher2Lbl" layoutX="521.0" layoutY="95.0" text="2nd Teacher" visible="false" />
+        <Label fx:id="gradeLbl" layoutX="340.0" layoutY="95.0" text="Your Grade" visible="false" />
+
+        <!-- Course ListView (for input) -->
+        <ListView fx:id="courseListView" layoutX="120.0" layoutY="118.0" prefHeight="280.0" prefWidth="100.0" visible="false" />
+
+        <!-- Delete Controls -->
+        <HBox fx:id="deleteControls" layoutX="150.0" layoutY="420.0" spacing="10.0" visible="false">
+            <TextField fx:id="deleteCourseField" promptText="Enter course code" />
+            <Button onAction="#confirmDelete" text="Delete" />
+            <Button onAction="#cancelDelete" text="Cancel" />
+        </HBox>
+
+    </children>
+</AnchorPane>
