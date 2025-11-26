@@ -12,18 +12,18 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gpacalculator.GpaController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gpacalculator.GpaController">
    <bottom>
-      <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER" style="-fx-background-color: #ffffff; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, -2);">
+         <padding>
+            <Insets bottom="15.0" top="15.0" />
+         </padding>
          <children>
-            <HBox fx:id="buttonBox" alignment="TOP_CENTER" maxHeight="30.0" maxWidth="500.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="200.0" spacing="30.0">
+            <HBox fx:id="buttonBox" alignment="TOP_CENTER" maxHeight="50.0" maxWidth="500.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="50.0" prefWidth="250.0" spacing="30.0">
                <children>
-                  <Button fx:id="submitBtn" alignment="CENTER" contentDisplay="CENTER" disable="true" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#submitResults" prefWidth="200.0" styleClass="green-button" text="Submit" textAlignment="RIGHT" textFill="WHITE">
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
+                  <Button fx:id="submitBtn" alignment="CENTER" contentDisplay="CENTER" disable="true" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#submitResults" prefHeight="45.0" prefWidth="220.0" style="-fx-background-color: #28a745; -fx-background-radius: 22; -fx-effect: dropshadow(gaussian, rgba(40,167,69,0.3), 8, 0.5, 0, 2);" text="✓ Submit" textAlignment="CENTER" textFill="WHITE">
                      <font>
-                        <Font size="16.0" />
+                        <Font name="Arial Bold" size="18.0" />
                      </font>
                   </Button>
                </children>
@@ -32,88 +32,124 @@
       </VBox>
    </bottom>
    <top>
-      <VBox alignment="CENTER" prefHeight="60.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" prefHeight="100.0" prefWidth="100.0" BorderPane.alignment="CENTER" style="-fx-background-color: #ffffff; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+         <padding>
+            <Insets bottom="15.0" top="15.0" />
+         </padding>
          <children>
-            <Label fx:id="warningLabel" alignment="CENTER" contentDisplay="CENTER" textFill="RED">
+            <Label text="📚 Course Entry" textFill="#2c3e50" style="-fx-font-weight: bold;">
                <font>
-                  <Font size="16.0" />
+                  <Font size="24.0" />
                </font>
             </Label>
-            <HBox alignment="CENTER" prefHeight="80.0" prefWidth="200.0" spacing="20.0">
+            <Label fx:id="warningLabel" alignment="CENTER" contentDisplay="CENTER" textFill="#e74c3c">
+               <font>
+                  <Font name="Arial Bold" size="16.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="5.0" />
+               </VBox.margin>
+            </Label>
+            <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="15.0" style="-fx-background-color: #ecf0f1; -fx-padding: 10; -fx-background-radius: 8;">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
                <children>
-                  <Label text="Enter Total Credits " />
-                  <TextField fx:id="totalCreditField" promptText="write here" />
+                  <Label text="Total Credits:" textFill="#34495e" style="-fx-font-weight: bold;">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="totalCreditField" promptText="e.g., 15.0" prefWidth="120.0" style="-fx-background-radius: 5;" />
                </children>
             </HBox>
          </children>
       </VBox>
    </top>
    <left>
-      <VBox fx:id="listContainer" alignment="TOP_CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="150.0" spacing="50.0" BorderPane.alignment="CENTER">
+      <VBox fx:id="listContainer" alignment="TOP_CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="160.0" spacing="15.0" BorderPane.alignment="CENTER" style="-fx-background-color: #ffffff; -fx-padding: 20;">
+         <BorderPane.margin>
+            <Insets left="10.0" top="10.0" bottom="10.0" />
+         </BorderPane.margin>
          <children>
-            <Button lineSpacing="20.0" mnemonicParsing="false" onAction="#goToMainPage" styleClass="black-button" text=" Clear  " textFill="#fffbfb" underline="true" />
-            <Button fx:id="addCourseBtn" mnemonicParsing="false" onAction="#saveCourseData" styleClass="black-button" text="Add New" textFill="WHITE" underline="true" />
-            <Button mnemonicParsing="false" onAction="#returnHomePage" styleClass="black-button" text="Return" textFill="#fffdfd" underline="true" />
-            <Button lineSpacing="20.0" mnemonicParsing="false" onAction="#initiateDelete" styleClass="black-button" text="Delete" textFill="WHITE" underline="true" />
+            <Label text="Actions" textFill="#2c3e50" style="-fx-font-weight: bold;">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Label>
+            <Button lineSpacing="20.0" mnemonicParsing="false" onAction="#goToMainPage" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 8; -fx-pref-width: 120; -fx-pref-height: 35;" text="🔄 Clear" />
+            <Button fx:id="addCourseBtn" mnemonicParsing="false" onAction="#saveCourseData" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 8; -fx-pref-width: 120; -fx-pref-height: 35;" text="➕ Add New" />
+            <Button mnemonicParsing="false" onAction="#returnHomePage" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 8; -fx-pref-width: 120; -fx-pref-height: 35;" text="🏠 Home" />
+            <Button lineSpacing="20.0" mnemonicParsing="false" onAction="#initiateDelete" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 8; -fx-pref-width: 120; -fx-pref-height: 35;" text="🗑️ Delete" />
          </children>
       </VBox>
    </left>
    <center>
-      <VBox alignment="CENTER" maxHeight="300.0" maxWidth="400.0" prefHeight="300.0" prefWidth="400.0" BorderPane.alignment="CENTER_LEFT">
+      <VBox alignment="CENTER" maxHeight="380.0" maxWidth="480.0" prefHeight="380.0" prefWidth="480.0" BorderPane.alignment="CENTER" style="-fx-background-color: #ffffff; -fx-padding: 20; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 0);">
+         <BorderPane.margin>
+            <Insets top="10.0" bottom="10.0" />
+         </BorderPane.margin>
          <children>
-            <Label fx:id="deleteWarning" textFill="#1900ff" />
-            <HBox fx:id="deleteBox" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="50.0" prefWidth="320.0" spacing="25.0" visible="false">
+            <Label fx:id="deleteWarning" textFill="#e74c3c" style="-fx-font-weight: bold;">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <HBox fx:id="deleteBox" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="400.0" spacing="15.0" visible="false" style="-fx-background-color: #fff3cd; -fx-padding: 12; -fx-background-radius: 8; -fx-border-color: #ffc107; -fx-border-width: 2; -fx-border-radius: 8;">
                <children>
-                  <Label text="Course Code" />
-                  <TextField fx:id="deleteCourseField" prefHeight="25.0" prefWidth="170.0" promptText="Enter Course Code to Delete" />
+                  <Label text="🔍 Course Code:" style="-fx-font-weight: bold;" />
+                  <TextField fx:id="deleteCourseField" prefHeight="30.0" prefWidth="200.0" promptText="Enter code to delete" style="-fx-background-radius: 5;" />
                </children>
             </HBox>
-            <GridPane fx:id="formGrid" alignment="CENTER" maxHeight="200.0" maxWidth="320.0">
+            <GridPane fx:id="formGrid" alignment="CENTER" maxHeight="280.0" maxWidth="420.0" hgap="10.0" vgap="12.0" style="-fx-padding: 15;">
               <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="145.3333740234375" minWidth="10.0" prefWidth="96.33333333333333" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="223.33333333333337" minWidth="10.0" prefWidth="223.33333333333337" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="140.0" minWidth="100.0" prefWidth="115.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="280.0" minWidth="190.0" prefWidth="260.0" />
               </columnConstraints>
               <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="30.0" prefHeight="32.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="30.0" prefHeight="32.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="30.0" prefHeight="32.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="30.0" prefHeight="32.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="30.0" prefHeight="32.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="30.0" prefHeight="32.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label text="Course Code" />
-                  <Label text="Course Credit" GridPane.rowIndex="2" />
-                  <Label text="Teacher 2 Name" GridPane.rowIndex="5" />
-                  <Label text="Grade" GridPane.rowIndex="3" />
-                  <TextField fx:id="courseCodeField" promptText="Enter Course Code" GridPane.columnIndex="1" />
-                  <TextField fx:id="courseCreditField" promptText="Enter Course Credit" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <TextField fx:id="teacher2Field" promptText="Write the Name of Teacher 2 " GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                  <TextField fx:id="gradeField" promptText="Enter Grade" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                  <Label alignment="CENTER" contentDisplay="CENTER" text="Course Name" GridPane.rowIndex="1" />
-                  <TextField fx:id="courseNameField" promptText="Enter Course Name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <Label text="1st Teacher " GridPane.rowIndex="4" />
-                  <TextField fx:id="teacher1Field" promptText="Write the name of Teacher 1" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Label text="📝 Course Code:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                  <Label text="📋 Credit Hours:" GridPane.rowIndex="2" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                  <Label text="👩‍🏫 Teacher 2:" GridPane.rowIndex="5" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                  <Label text="🎓 Grade:" GridPane.rowIndex="3" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                  <TextField fx:id="courseCodeField" promptText="e.g., CSE101" GridPane.columnIndex="1" style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;" />
+                  <TextField fx:id="courseCreditField" promptText="e.g., 3.0" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;" />
+                  <TextField fx:id="teacher2Field" promptText="Optional" GridPane.columnIndex="1" GridPane.rowIndex="5" style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;" />
+                  <TextField fx:id="gradeField" promptText="e.g., A, A-, B+" GridPane.columnIndex="1" GridPane.rowIndex="3" style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;" />
+                  <Label alignment="CENTER" contentDisplay="CENTER" text="📖 Course Name:" GridPane.rowIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                  <TextField fx:id="courseNameField" promptText="e.g., Data Structures" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;" />
+                  <Label text="👨‍🏫 Teacher 1:" GridPane.rowIndex="4" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                  <TextField fx:id="teacher1Field" promptText="Enter teacher name" GridPane.columnIndex="1" GridPane.rowIndex="4" style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;" />
                </children>
             </GridPane>
-            <HBox fx:id="deleteControls" alignment="CENTER" maxHeight="50.0" maxWidth="200.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="200.0" spacing="50.0" visible="false">
+            <HBox fx:id="deleteControls" alignment="CENTER" maxHeight="50.0" maxWidth="300.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" prefWidth="300.0" spacing="20.0" visible="false">
                <children>
-                  <Button mnemonicParsing="false" onAction="#cancelDelete" styleClass="green-button" text="Cancel" textFill="WHITE" />
-                  <Button mnemonicParsing="false" onAction="#confirmDelete" styleClass="red-button" text="Delete" textFill="WHITE" />
+                  <Button mnemonicParsing="false" onAction="#cancelDelete" prefWidth="120.0" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 8;" text="Cancel" />
+                  <Button mnemonicParsing="false" onAction="#confirmDelete" prefWidth="120.0" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 8;" text="✓ Confirm" />
                </children>
             </HBox>
          </children>
       </VBox>
    </center>
    <right>
-      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER_LEFT">
+      <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="220.0" spacing="12.0" BorderPane.alignment="CENTER" style="-fx-background-color: #ffffff; -fx-padding: 20;">
+         <BorderPane.margin>
+            <Insets right="10.0" top="10.0" bottom="10.0" />
+         </BorderPane.margin>
          <children>
-            <Label text="Courses You Added:" textFill="#e40fff">
+            <Label text="📋 Added Courses" textFill="#2c3e50" style="-fx-font-weight: bold;">
                <font>
-                  <Font size="14.0" />
+                  <Font size="16.0" />
                </font>
             </Label>
-            <ListView fx:id="courseListView" minHeight="-Infinity" minWidth="-Infinity" prefHeight="340.0" prefWidth="150.0" />
+            <ListView fx:id="courseListView" minHeight="-Infinity" minWidth="-Infinity" prefHeight="380.0" prefWidth="180.0" style="-fx-background-radius: 8; -fx-border-color: #bdc3c7; -fx-border-radius: 8; -fx-border-width: 1;" />
          </children>
       </VBox>
    </right>
